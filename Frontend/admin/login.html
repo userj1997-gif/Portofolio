@@ -3,14 +3,14 @@
 {% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/login.css') }}">{% endblock %}
 {% block content %}
 <section class="login-page">
-  <form class="login-card" method="POST">
+  <form class="login-card" method="POST" autocomplete="off">
     <p class="eyebrow">Admin</p>
     <h1>Login Portfolio</h1>
     <label>Username
-      <input type="text" name="username" value="admin" required>
+      <input type="text" name="username" placeholder="Username" autocomplete="off" required>
     </label>
     <label>Password
-      <input type="password" name="password" placeholder="admin123" required>
+      <input type="password" name="password" placeholder="Password" autocomplete="off" required>
     </label>
     <button type="submit">Login</button>
   </form>
