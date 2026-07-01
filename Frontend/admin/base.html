@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('admin_static', filename='css/base.css') }}">
+  {% block css %}{% endblock %}
+</head>
+<body>
+  {% if session.get('admin_logged_in') %}
+  <header class="admin-header">
+    <div>
+      <p class="eyebrow">Controller</p>
+      <h1>{% block page_title %}Dashboard Portfolio{% endblock %}</h1>
+    </div>
+    <nav class="top-actions">
+      <a href="{{ url_for('utama.utama') }}" target="_blank">Lihat Website</a>
+      <a href="{{ url_for('utama.api_portfolio') }}" target="_blank">API Data</a>
+      <a href="{{ url_for('login.logout') }}">Logout</a>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('profiles.profiles_page') }}">Profile</a>
+      <a href="{{ url_for('skills.skills_page') }}">Skills</a>
+      <a href="{{ url_for('experience.experience_page') }}">Experience</a>
+      <a href="{{ url_for('projects.projects_page') }}">Projects</a>
+      <a href="{{ url_for('dashboard.kontak') }}">Kontak</a>
+      <a href="{{ url_for('upload.upload_log') }}">Cloudinary</a>
+    </aside>
+    <main class="content">
+  {% endif %}
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+  {% if session.get('admin_logged_in') %}
+    </main>
+  </div>
+  {% endif %}
+  <script src="{{ url_for('admin_static', filename='js/base.js') }}"></script>
+  {% block js %}{% endblock %}
+</body>
+</html>

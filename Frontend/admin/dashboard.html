@@ -1,0 +1,54 @@
+{% extends 'admin/base.html' %}
+{% block title %}Dashboard Admin{% endblock %}
+{% block page_title %}Dashboard Portfolio{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/dashboard.css') }}">{% endblock %}
+{% block content %}
+{% if show_contacts %}
+<section class="panel">
+  <h2>Pesan Kontak</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nama</th><th>Email</th><th>Subjek</th><th>Pesan</th><th>Tanggal</th></tr></thead>
+      <tbody>
+        {% for c in contacts %}
+        <tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.subject }}</td><td>{{ c.message }}</td><td>{{ c.created_at }}</td></tr>
+        {% else %}<tr><td colspan="5">Belum ada pesan.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% elif show_uploads %}
+<section class="panel">
+  <h2>Log Upload Cloudinary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File</th><th>Public ID</th><th>URL</th><th>Tanggal</th></tr></thead>
+      <tbody>
+        {% for u in upload_logs %}
+        <tr><td>{{ u.file_name }}</td><td>{{ u.public_id }}</td><td><a href="{{ u.secure_url }}" target="_blank">Lihat gambar</a></td><td>{{ u.created_at }}</td></tr>
+        {% else %}<tr><td colspan="4">Belum ada upload.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<section class="cards">
+  <article><h3>Profile</h3><p>{{ profile.name if profile else '-' }}</p></article>
+  <article><h3>Skills</h3><p>{{ skills_count }}</p></article>
+  <article><h3>Experience</h3><p>{{ experiences_count }}</p></article>
+  <article><h3>Projects</h3><p>{{ projects_count }}</p></article>
+  <article><h3>Kontak</h3><p>{{ contacts_count }}</p></article>
+  <article><h3>Cloudinary</h3><p>{{ uploads_count }} upload</p></article>
+</section>
+<section class="panel">
+  <h2>Checklist Tugas</h2>
+  <ul class="checklist">
+    <li>Admin login: <b>aktif</b></li>
+    <li>CRUD profile, skill, experience, project: <b>aktif</b></li>
+    <li>API portfolio: <b>/api/portfolio</b></li>
+    <li>Contact + Resend: <b>/api/contact</b></li>
+    <li>Cloudinary upload: isi konfigurasi di file <b>.env</b></li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

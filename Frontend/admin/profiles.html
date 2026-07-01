@@ -1,0 +1,19 @@
+{% extends 'admin/base.html' %}
+{% block title %}Profile Admin{% endblock %}
+{% block page_title %}Profile{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/profiles.css') }}">{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Update Profile</h2>
+  <form method="POST" action="{{ url_for('profiles.save_profile') }}" enctype="multipart/form-data" class="form-grid">
+    <label>Headline<input name="headline" value="{{ profile.headline if profile else '' }}"></label>
+    <label>Nama<input name="name" value="{{ profile.name if profile else '' }}" required></label>
+    <label>Email<input name="email" value="{{ profile.email if profile else '' }}" required></label>
+    <label>Lokasi<input name="location" value="{{ profile.location if profile else '' }}"></label>
+    <label class="full">Deskripsi<textarea name="description" required>{{ profile.description if profile else '' }}</textarea></label>
+    <label class="full">Image URL Manual<input name="image_url" value="{{ profile.image_url if profile else '' }}"></label>
+    <label class="full">Upload Foto ke Cloudinary<input type="file" name="image_file" accept="image/*"></label>
+    <button type="submit">Simpan Profile</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+portfolio_local.db
+venv/
+.venv/

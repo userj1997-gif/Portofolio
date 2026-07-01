@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="#home">PORTOFOLIO</a>
+      <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#experience">EXPERIENCE</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section-padding reveal">
+      <div class="glow glow-hero"></div>
+      <div class="hero-text">
+        <p class="hi">{{ profile.headline if profile and profile.headline else "HI I'M" }}</p>
+        <h1>{{ profile.name if profile and profile.name else "Fedora Lucky" }}</h1>
+      </div>
+      <div class="hero-content">
+        <div class="photo-wrap">
+          <img src="{{ profile.image_url if profile and profile.image_url else url_for('static', filename='assets/PROFILE.png') }}" alt="Foto profil" />
+        </div>
+        <p class="hero-desc">
+          {{ profile.description if profile and profile.description else 'UI/UX Enthusiast yang berfokus pada perancangan antarmuka digital yang sederhana, menarik, dan mudah digunakan menggunakan Figma & Canva.' }}
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="skills section-padding reveal">
+      <div class="glow glow-skills"></div>
+      <h2 class="section-title">Skills</h2>
+      <div class="skill-cards">
+        {% for skill in skills %}
+        <article class="skill-card {% if loop.index0 == 0 %}card-left{% elif loop.index0 == 1 %}card-middle{% else %}card-right{% endif %}">
+          <div class="skill-icon" aria-hidden="true">
+            {% if skill.icon == "figma" %}
+            <div class="figma-icon">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            {% elif skill.icon == "word" %}
+            <div class="word-icon">W</div>
+            {% else %}
+            <div class="comm-icon">
+              <span class="person"></span>
+              <span class="small"></span>
+              <span class="signal"></span>
+            </div>
+            {% endif %}
+          </div>
+          <h3>{{ skill.title }}</h3>
+          <p>{{ skill.description }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="experience" class="experience section-padding reveal">
+      <div class="glow glow-exp"></div>
+      <h2 class="section-title exp-title">Experience</h2>
+      <div class="timeline">
+        {% set default_experiences = [
+          {"title": "Kepala Departemen Daya Saing", "place": "Senat Mahasiswa Fakultas Teknologi Informasi • UKSW Salatiga", "description": "Mengkoordinasi anggota dan penanggung jawab kegiatan secara efektif.", "period": "FEBRUARI 2026 - SEKARANG"},
+          {"title": "Bendahara Komisi Youth", "place": "GKMI Siloam Salatiga", "description": "Mengelola kas keuangan Komisi Pemuda Gereja.", "period": "OKTOBER 2024 - SEKARANG"},
+          {"title": "Koordinator Sie Humas", "place": "Information System Festival 2025 • UKSW", "description": "Mengelola komunikasi publik dan hubungan eksternal.", "period": "2025"},
+          {"title": "Ketua Majelis Perwakilan Kelas", "place": "SMAN 1 Salatiga", "description": "Memimpin perwakilan kelas dan menyampaikan aspirasi siswa.", "period": "2023 - 2024"},
+          {"title": "Panitia HUT SMANTISA Ke - 38", "place": "SMAN 1 Salatiga", "description": "Terlibat dalam persiapan dan pelaksanaan acara sekolah besar.", "period": "2023"}
+        ] %}
+        {% set display_experiences = experiences if experiences|length > 0 else default_experiences %}
+        {% for experience in display_experiences %}
+        <article class="timeline-item {% if loop.index0 == 0 or loop.index0 == 1 %}active-dot{% endif %}">
+          <div>
+            <h3>{{ experience.title }}</h3>
+            <p class="place">{{ experience.place }}</p>
+            <p>{{ experience.description }}</p>
+          </div>
+          <span>{{ experience.period }}</span>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="projects" class="projects section-padding reveal">
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+        {% for project in projects %}
+        {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
+        <article class="project-card">
+          <div class="project-body">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="project-actions">
+              <button
+                class="project-link-btn project-open-btn"
+                type="button"
+                data-image="{{ project_image }}"
+                data-title="{{ project.title }}"
+                data-description="{{ project.description }}"
+                data-url="{{ project.project_url or '' }}"
+                aria-label="Lihat project {{ project.title }}"
+              >
+                Lihat Project
+              </button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="contact" class="contact section-padding reveal">
+      <div class="contact-left">
+        <h2>Mari Berdiskusi</h2>
+        <p>Tertarik untuk berkolaborasi dalam proyek desain atau sekadar bertukar pikiran tentang UI/UX? Jangan ragu untuk mengirim pesan!</p>
+        <ul class="contact-info">
+          <li><span>✉</span> 682024028@student.uksw.edu</li>
+          <li><span>⌖</span> Salatiga</li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm" method="POST" action="/contact">
+        <div class="form-row">
+          <label>
+            <span>NAMA</span>
+            <input type="text" name="name" placeholder="ex: Fedora Lucky" required />
+          </label>
+          <label>
+            <span>EMAIL</span>
+            <input type="email" name="email" placeholder="email@contoh.com" required />
+          </label>
+        </div>
+        <label>
+          <span>SUBJEK</span>
+          <input type="text" name="subject" placeholder="Halo!" required />
+        </label>
+        <label>
+          <span>PESAN</span>
+          <textarea name="message" placeholder="Tulis pesanmu di sini..." required></textarea>
+        </label>
+        <button type="submit">KIRIM PESAN</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal" id="imageModal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Preview project">
+      <button class="modal-close" type="button" aria-label="Tutup preview">×</button>
+      <div class="modal-media">
+        <img class="modal-image" src="" alt="Preview project" />
+      </div>
+      <div class="modal-body">
+        <h3 class="modal-title"></h3>
+        <p class="modal-description"></p>
+        <a class="modal-action-link" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Lihat Project</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends 'admin/base.html' %}
+{% block title %}Projects Admin{% endblock %}
+{% block page_title %}Projects{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/projects.css') }}">{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Tambah Project</h2>
+  <form method="POST" action="{{ url_for('projects.add_project') }}" enctype="multipart/form-data" class="form-grid">
+    <input name="title" placeholder="Judul" required>
+    <input name="project_url" placeholder="Link project">
+    <input name="image_url" placeholder="Image URL manual">
+    <input name="sort_order" type="number" placeholder="Urutan">
+    <input class="full" type="file" name="image_file" accept="image/*">
+    <textarea class="full" name="description" placeholder="Deskripsi"></textarea>
+    <button>Tambah</button>
+  </form>
+</section>
+{% for p in projects %}
+<section class="panel">
+  {% if p.image_url %}<img class="thumb" src="{{ p.image_url }}" alt="{{ p.title }}">{% endif %}
+  <form method="POST" action="{{ url_for('projects.update_project', item_id=p.id) }}" enctype="multipart/form-data" class="form-grid">
+    <input name="title" value="{{ p.title }}" required>
+    <input name="project_url" value="{{ p.project_url }}">
+    <input name="image_url" value="{{ p.image_url }}">
+    <input name="sort_order" type="number" value="{{ p.sort_order }}">
+    <input class="full" type="file" name="image_file" accept="image/*">
+    <textarea class="full" name="description">{{ p.description }}</textarea>
+    <button>Simpan</button>
+  </form>
+  <form method="POST" action="{{ url_for('projects.delete_project', item_id=p.id) }}"><button class="danger">Hapus</button></form>
+</section>
+{% endfor %}
+{% endblock %}

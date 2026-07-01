@@ -1,0 +1,30 @@
+{% extends 'admin/base.html' %}
+{% block title %}Skills Admin{% endblock %}
+{% block page_title %}Skills{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/skills.css') }}">{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Tambah Skill</h2>
+  <form method="POST" action="{{ url_for('skills.add_skill') }}" class="inline-form">
+    <input name="title" placeholder="Judul" required>
+    <input name="icon" placeholder="figma / word / communication">
+    <input name="sort_order" type="number" placeholder="Urutan">
+    <textarea name="description" placeholder="Deskripsi" required></textarea>
+    <button>Tambah</button>
+  </form>
+</section>
+<section class="list-grid">
+{% for s in skills %}
+  <article class="panel">
+    <form method="POST" action="{{ url_for('skills.update_skill', skill_id=s.id) }}" class="form-stack">
+      <input name="title" value="{{ s.title }}" required>
+      <input name="icon" value="{{ s.icon }}">
+      <input name="sort_order" type="number" value="{{ s.sort_order }}">
+      <textarea name="description">{{ s.description }}</textarea>
+      <button>Simpan</button>
+    </form>
+    <form method="POST" action="{{ url_for('skills.delete_skill', skill_id=s.id) }}"><button class="danger">Hapus</button></form>
+  </article>
+{% endfor %}
+</section>
+{% endblock %}

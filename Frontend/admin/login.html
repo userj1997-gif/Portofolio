@@ -1,0 +1,18 @@
+{% extends 'admin/base.html' %}
+{% block title %}Login Admin{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/login.css') }}">{% endblock %}
+{% block content %}
+<section class="login-page">
+  <form class="login-card" method="POST">
+    <p class="eyebrow">Admin</p>
+    <h1>Login Portfolio</h1>
+    <label>Username
+      <input type="text" name="username" value="admin" required>
+    </label>
+    <label>Password
+      <input type="password" name="password" placeholder="admin123" required>
+    </label>
+    <button type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

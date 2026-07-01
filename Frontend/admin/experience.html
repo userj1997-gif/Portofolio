@@ -1,0 +1,30 @@
+{% extends 'admin/base.html' %}
+{% block title %}Experience Admin{% endblock %}
+{% block page_title %}Experience{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/experience.css') }}">{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Tambah Experience</h2>
+  <form method="POST" action="{{ url_for('experience.add_experience') }}" class="form-grid">
+    <input name="title" placeholder="Judul" required>
+    <input name="place" placeholder="Tempat/Organisasi">
+    <input name="period" placeholder="Periode">
+    <input name="sort_order" type="number" placeholder="Urutan">
+    <textarea class="full" name="description" placeholder="Deskripsi"></textarea>
+    <button>Tambah</button>
+  </form>
+</section>
+{% for e in experiences %}
+<section class="panel">
+  <form method="POST" action="{{ url_for('experience.update_experience', item_id=e.id) }}" class="form-grid">
+    <input name="title" value="{{ e.title }}" required>
+    <input name="place" value="{{ e.place }}">
+    <input name="period" value="{{ e.period }}">
+    <input name="sort_order" type="number" value="{{ e.sort_order }}">
+    <textarea class="full" name="description">{{ e.description }}</textarea>
+    <button>Simpan</button>
+  </form>
+  <form method="POST" action="{{ url_for('experience.delete_experience', item_id=e.id) }}"><button class="danger">Hapus</button></form>
+</section>
+{% endfor %}
+{% endblock %}
