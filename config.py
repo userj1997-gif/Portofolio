@@ -9,7 +9,8 @@ load_dotenv(BASE_DIR / ".env")
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
 
-    SQLALCHEMY_DATABASE_URI = os.getenv("TIDB_DATABASE_URL") or f"sqlite:///{BASE_DIR / 'portfolio_local.db'}"
+    _default_sqlite = "sqlite:////tmp/portfolio_local.db" if os.getenv("VERCEL") else f"sqlite:///{BASE_DIR / 'portfolio_local.db'}"
+    SQLALCHEMY_DATABASE_URI = os.getenv("TIDB_DATABASE_URL") or _default_sqlite
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     SQLALCHEMY_ENGINE_OPTIONS = {
@@ -30,4 +31,4 @@ class Config:
 
     RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
     RESEND_FROM_EMAIL = os.getenv("RESEND_FROM_EMAIL", "onboarding@resend.dev")
-    RESEND_TO_EMAIL = os.getenv("RESEND_TO_EMAIL", "")
+    RESEND_TO_EMAIL = os.getenv("RESEND_TO_EMAIL", "fedorawidyadhari@gmail.com")

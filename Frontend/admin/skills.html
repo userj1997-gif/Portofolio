@@ -1,30 +1,69 @@
 {% extends 'admin/base.html' %}
 {% block title %}Skills Admin{% endblock %}
-{% block page_title %}Skills{% endblock %}
-{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/skills.css') }}">{% endblock %}
+{% block page_title %}Kelola Skills{% endblock %}
+{% block page_subtitle %}Tambahkan atau perbarui daftar keahlian yang tampil di halaman utama portofolio.{% endblock %}
 {% block content %}
 <section class="panel">
-  <h2>Tambah Skill</h2>
-  <form method="POST" action="{{ url_for('skills.add_skill') }}" class="inline-form">
-    <input name="title" placeholder="Judul" required>
-    <input name="icon" placeholder="figma / word / communication">
-    <input name="sort_order" type="number" placeholder="Urutan">
-    <textarea name="description" placeholder="Deskripsi" required></textarea>
-    <button>Tambah</button>
+  <h2>+ Tambah Skill Baru</h2>
+  <form method="POST" action="{{ url_for('skills.add_skill') }}" class="form-grid">
+    <label class="field">
+      <span class="field-label">Judul Skill</span>
+      <input type="text" name="title" placeholder="ex: Data Science" required>
+    </label>
+    <label class="field">
+      <span class="field-label">Ikon (figma / word / communication)</span>
+      <input type="text" name="icon" placeholder="figma">
+    </label>
+    <label class="field full">
+      <span class="field-label">Urutan</span>
+      <input type="number" name="sort_order" placeholder="4">
+    </label>
+    <label class="field full">
+      <span class="field-label">Deskripsi</span>
+      <textarea name="description" placeholder="Jelaskan keahlian ini secara singkat..." required></textarea>
+    </label>
+    <div class="form-actions full">
+      <button type="submit" class="btn-pill-primary">
+        <span>Tambah Skill</span>
+        <span class="btn-pill-circle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
   </form>
 </section>
-<section class="list-grid">
-{% for s in skills %}
-  <article class="panel">
-    <form method="POST" action="{{ url_for('skills.update_skill', skill_id=s.id) }}" class="form-stack">
-      <input name="title" value="{{ s.title }}" required>
-      <input name="icon" value="{{ s.icon }}">
-      <input name="sort_order" type="number" value="{{ s.sort_order }}">
-      <textarea name="description">{{ s.description }}</textarea>
-      <button>Simpan</button>
-    </form>
-    <form method="POST" action="{{ url_for('skills.delete_skill', skill_id=s.id) }}"><button class="danger">Hapus</button></form>
-  </article>
-{% endfor %}
+
+<section class="panel">
+  <h2>Daftar Skills Aktif ({{ skills|length }})</h2>
+  <div class="admin-cards-grid">
+    {% for s in skills %}
+    <article class="admin-item-card">
+      <form method="POST" action="{{ url_for('skills.update_skill', skill_id=s.id) }}" class="form-grid">
+        <label class="field full">
+          <span class="field-label">Judul</span>
+          <input type="text" name="title" value="{{ s.title }}" required>
+        </label>
+        <label class="field full">
+          <span class="field-label">Ikon</span>
+          <input type="text" name="icon" value="{{ s.icon }}">
+        </label>
+        <label class="field full">
+          <span class="field-label">Urutan</span>
+          <input type="number" name="sort_order" value="{{ s.sort_order }}">
+        </label>
+        <label class="field full">
+          <span class="field-label">Deskripsi</span>
+          <textarea name="description">{{ s.description }}</textarea>
+        </label>
+        <div class="form-actions full">
+          <button type="submit" class="btn-ghost">Simpan</button>
+        </div>
+      </form>
+      <form method="POST" action="{{ url_for('skills.delete_skill', skill_id=s.id) }}">
+        <button type="submit" class="btn-danger">Hapus</button>
+      </form>
+    </article>
+    {% endfor %}
+  </div>
 </section>
 {% endblock %}

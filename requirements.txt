@@ -6,4 +6,4 @@ PyMySQL==1.1.1
 cloudinary==1.41.0
 resend==2.4.0
 cryptography==43.0.1
-gunicorn
+requests==2.32.3

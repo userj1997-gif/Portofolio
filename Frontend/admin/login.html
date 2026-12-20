@@ -1,18 +1,29 @@
 {% extends 'admin/base.html' %}
 {% block title %}Login Admin{% endblock %}
-{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/login.css') }}">{% endblock %}
 {% block content %}
 <section class="login-page">
-  <form class="login-card" method="POST" autocomplete="off">
-    <p class="eyebrow">Admin</p>
-    <h1>Login Portfolio</h1>
-    <label>Username
-      <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+  <form class="login-card" method="POST">
+    <div class="admin-brand">
+      <span>Portfolio</span>
+    </div>
+    <div>
+      <p class="admin-eyebrow">ADMIN CONTROLLER</p>
+      <h1>Login Portfolio</h1>
+    </div>
+    <label class="field">
+      <span class="field-label">Username</span>
+      <input type="text" name="username" value="admin" required>
     </label>
-    <label>Password
-      <input type="password" name="password" placeholder="Password" autocomplete="off" required>
+    <label class="field">
+      <span class="field-label">Password</span>
+      <input type="password" name="password" placeholder="admin123" required>
     </label>
-    <button type="submit">Login</button>
+    <button type="submit" class="btn-pill-primary" style="justify-content: space-between;">
+      <span>Masuk ke Dashboard</span>
+      <span class="btn-pill-circle" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
   </form>
 </section>
 {% endblock %}

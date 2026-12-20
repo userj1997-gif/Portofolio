@@ -1,30 +1,125 @@
 {% extends 'admin/base.html' %}
 {% block title %}Experience Admin{% endblock %}
-{% block page_title %}Experience{% endblock %}
-{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/experience.css') }}">{% endblock %}
+{% block page_title %}Kelola Experience{% endblock %}
+{% block page_subtitle %}Tambahkan pengalaman organisasi baru, upload foto dokumentasi (bisa lebih dari satu), atau ubah urutannya.{% endblock %}
 {% block content %}
 <section class="panel">
-  <h2>Tambah Experience</h2>
-  <form method="POST" action="{{ url_for('experience.add_experience') }}" class="form-grid">
-    <input name="title" placeholder="Judul" required>
-    <input name="place" placeholder="Tempat/Organisasi">
-    <input name="period" placeholder="Periode">
-    <input name="sort_order" type="number" placeholder="Urutan">
-    <textarea class="full" name="description" placeholder="Deskripsi"></textarea>
-    <button>Tambah</button>
+  <h2>+ Tambah Experience Baru</h2>
+  <form method="POST" action="{{ url_for('experience.add_experience') }}" enctype="multipart/form-data" class="form-grid">
+    <label class="field">
+      <span class="field-label">Judul / Posisi</span>
+      <input type="text" name="title" placeholder="ex: UI/UX Design Intern" required>
+    </label>
+    <label class="field">
+      <span class="field-label">Tempat / Organisasi</span>
+      <input type="text" name="place" placeholder="ex: Faculty of IT Student Senate • UKSW">
+    </label>
+    <label class="field">
+      <span class="field-label">Periode</span>
+      <input type="text" name="period" placeholder="ex: MARCH 2026 - PRESENT">
+    </label>
+    <label class="field">
+      <span class="field-label">Urutan (Sort Order)</span>
+      <input type="number" name="sort_order" placeholder="6">
+    </label>
+    <label class="field full" style="flex-direction:row; align-items:center; gap:10px; cursor:pointer;">
+      <input type="checkbox" name="is_active" value="1" checked style="width:18px; height:18px; accent-color:#f4f4f5;">
+      <span class="field-label" style="color:#f8fafc;">Masih Aktif (Ongoing / Active Role)</span>
+    </label>
+    <label class="field full">
+      <span class="field-label">Deskripsi Singkat</span>
+      <textarea name="description" placeholder="Describe your role, responsibilities, or achievements..."></textarea>
+    </label>
+    <div class="upload-dropzone full">
+      <span class="field-label">Upload Foto Dokumentasi (Opsional — bisa pilih banyak foto sekaligus)</span>
+      <input type="file" name="photo_files" accept="image/*" multiple>
+    </div>
+    <label class="field full">
+      <span class="field-label">Atau URL Foto Manual (Opsional, 1 link per baris)</span>
+      <textarea name="photo_urls" placeholder="https://res.cloudinary.com/..."></textarea>
+    </label>
+    <div class="form-actions full">
+      <button type="submit" class="btn-pill-primary">
+        <span>Tambah Experience</span>
+        <span class="btn-pill-circle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
   </form>
 </section>
-{% for e in experiences %}
+
 <section class="panel">
-  <form method="POST" action="{{ url_for('experience.update_experience', item_id=e.id) }}" class="form-grid">
-    <input name="title" value="{{ e.title }}" required>
-    <input name="place" value="{{ e.place }}">
-    <input name="period" value="{{ e.period }}">
-    <input name="sort_order" type="number" value="{{ e.sort_order }}">
-    <textarea class="full" name="description">{{ e.description }}</textarea>
-    <button>Simpan</button>
-  </form>
-  <form method="POST" action="{{ url_for('experience.delete_experience', item_id=e.id) }}"><button class="danger">Hapus</button></form>
+  <h2>Daftar Experience Aktif ({{ experiences|length }})</h2>
+  {% for e in experiences %}
+  <article class="admin-item-card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <span style="display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:600; background:{{ 'rgba(74, 222, 128, 0.14)' if e.is_active else 'rgba(255,255,255,0.05)' }}; border:1px solid {{ 'rgba(74, 222, 128, 0.4)' if e.is_active else 'rgba(255,255,255,0.12)' }}; color:{{ '#86efac' if e.is_active else '#a1a9b8' }};">
+        <span style="width:7px; height:7px; border-radius:50%; background:{{ '#4ade80' if e.is_active else '#646d80' }};"></span>
+        {{ 'Active (Masih Berjalan)' if e.is_active else 'Past (Sudah Selesai)' }}
+      </span>
+      <form method="POST" action="{{ url_for('experience.toggle_experience_active', item_id=e.id) }}">
+        <button type="submit" class="btn-ghost" style="padding:7px 14px; font-size:12px;">
+          Ubah ke {{ 'Selesai' if e.is_active else 'Aktif' }}
+        </button>
+      </form>
+    </div>
+
+    {% if e.photo_list %}
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:4px;">
+      {% for photo in e.photo_list %}
+      <div style="position:relative; width:96px; height:72px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.14);">
+        <img src="{{ photo }}" alt="Foto {{ e.title }}" style="width:100%; height:100%; object-fit:cover;">
+        <form method="POST" action="{{ url_for('experience.delete_experience_photo', item_id=e.id) }}" style="position:absolute; top:4px; right:4px;">
+          <input type="hidden" name="photo_url" value="{{ photo }}">
+          <button type="submit" title="Hapus foto" style="width:22px; height:22px; border-radius:50%; border:none; background:rgba(9,9,11,0.85); color:#fca5a5; cursor:pointer; font-size:13px; line-height:1;">&times;</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('experience.update_experience', item_id=e.id) }}" enctype="multipart/form-data" class="form-grid">
+      <label class="field">
+        <span class="field-label">Judul</span>
+        <input type="text" name="title" value="{{ e.title }}" required>
+      </label>
+      <label class="field">
+        <span class="field-label">Tempat / Organisasi</span>
+        <input type="text" name="place" value="{{ e.place }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Periode</span>
+        <input type="text" name="period" value="{{ e.period }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Urutan</span>
+        <input type="number" name="sort_order" value="{{ e.sort_order }}">
+      </label>
+      <label class="field full" style="flex-direction:row; align-items:center; gap:10px; cursor:pointer;">
+        <input type="checkbox" name="is_active" value="1" {% if e.is_active %}checked{% endif %} style="width:18px; height:18px; accent-color:#f4f4f5;">
+        <span class="field-label" style="color:#f8fafc;">Masih Aktif (Ongoing / Active Role)</span>
+      </label>
+      <label class="field full">
+        <span class="field-label">Deskripsi</span>
+        <textarea name="description">{{ e.description }}</textarea>
+      </label>
+      <div class="upload-dropzone full">
+        <span class="field-label">Tambah Foto Baru (bisa pilih beberapa foto sekaligus)</span>
+        <input type="file" name="photo_files" accept="image/*" multiple>
+      </div>
+      <label class="field full">
+        <span class="field-label">Daftar URL Foto (1 link per baris — kosongkan jika tanpa foto)</span>
+        <textarea name="photo_urls" placeholder="Belum ada foto">{{ e.photo_list | join('\n') }}</textarea>
+      </label>
+      <div class="form-actions full">
+        <button type="submit" class="btn-ghost">Simpan Perubahan</button>
+      </div>
+    </form>
+    <form method="POST" action="{{ url_for('experience.delete_experience', item_id=e.id) }}">
+      <button type="submit" class="btn-danger">Hapus Experience</button>
+    </form>
+  </article>
+  {% endfor %}
 </section>
-{% endfor %}
 {% endblock %}

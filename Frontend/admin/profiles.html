@@ -1,19 +1,56 @@
 {% extends 'admin/base.html' %}
 {% block title %}Profile Admin{% endblock %}
-{% block page_title %}Profile{% endblock %}
-{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/profiles.css') }}">{% endblock %}
+{% block page_title %}Edit Profile{% endblock %}
+{% block page_subtitle %}Kelola biodata utama, headline, lokasi, dan foto profil Cloudinary.{% endblock %}
 {% block content %}
 <section class="panel">
-  <h2>Update Profile</h2>
-  <form method="POST" action="{{ url_for('profiles.save_profile') }}" enctype="multipart/form-data" class="form-grid">
-    <label>Headline<input name="headline" value="{{ profile.headline if profile else '' }}"></label>
-    <label>Nama<input name="name" value="{{ profile.name if profile else '' }}" required></label>
-    <label>Email<input name="email" value="{{ profile.email if profile else '' }}" required></label>
-    <label>Lokasi<input name="location" value="{{ profile.location if profile else '' }}"></label>
-    <label class="full">Deskripsi<textarea name="description" required>{{ profile.description if profile else '' }}</textarea></label>
-    <label class="full">Image URL Manual<input name="image_url" value="{{ profile.image_url if profile else '' }}"></label>
-    <label class="full">Upload Foto ke Cloudinary<input type="file" name="image_file" accept="image/*"></label>
-    <button type="submit">Simpan Profile</button>
+  <form method="POST" action="{{ url_for('profiles.save_profile') }}" enctype="multipart/form-data" class="profile-editor-grid">
+    <div class="profile-preview-box">
+      <span class="field-label">Foto Profil</span>
+      <div class="profile-preview-frame">
+        <img src="{{ profile.image_url if profile and profile.image_url else url_for('static', filename='assets/PROFILE.png') }}" alt="Preview Foto Profil">
+      </div>
+      <div class="upload-dropzone">
+        <span class="field-label">Upload Foto ke Cloudinary</span>
+        <input type="file" name="image_file" accept="image/*">
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="full"><h2>Update Profile</h2></div>
+      <label class="field">
+        <span class="field-label">Headline</span>
+        <input type="text" name="headline" value="{{ profile.headline if profile else '' }}">
+      </label>
+      <label class="field">
+        <span class="field-label">Nama Lengkap</span>
+        <input type="text" name="name" value="{{ profile.name if profile else '' }}" required>
+      </label>
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input type="email" name="email" value="{{ profile.email if profile else '' }}" required>
+      </label>
+      <label class="field">
+        <span class="field-label">Lokasi</span>
+        <input type="text" name="location" value="{{ profile.location if profile else '' }}">
+      </label>
+      <label class="field full">
+        <span class="field-label">Deskripsi / Bio</span>
+        <textarea name="description" required>{{ profile.description if profile else '' }}</textarea>
+      </label>
+      <label class="field full">
+        <span class="field-label">Image URL Manual</span>
+        <input type="text" name="image_url" value="{{ profile.image_url if profile else '' }}">
+      </label>
+      <div class="form-actions full">
+        <button type="submit" class="btn-pill-primary">
+          <span>Simpan Profile</span>
+          <span class="btn-pill-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
   </form>
 </section>
 {% endblock %}

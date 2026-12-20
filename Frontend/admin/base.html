@@ -6,45 +6,133 @@
   <title>{% block title %}Admin Portfolio{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('admin_static', filename='css/base.css') }}">
   {% block css %}{% endblock %}
 </head>
-<body>
+<body class="admin-body">
+  <!-- ORGANIC DIAGONAL (SERONG) BOTTOM SILVER GRADIENT SWEEPS -->
+  <div class="admin-bg-glows" aria-hidden="true">
+    <span class="admin-glow admin-glow--br"></span>
+    <span class="admin-glow admin-glow--bl"></span>
+    <span class="admin-glow admin-glow--accent"></span>
+  </div>
+
   {% if session.get('admin_logged_in') %}
-  <header class="admin-header">
-    <div>
-      <p class="eyebrow">Controller</p>
-      <h1>{% block page_title %}Dashboard Portfolio{% endblock %}</h1>
+  {% set ep = request.endpoint or '' %}
+  <div class="admin-shell" id="adminShell">
+    <!-- MOBILE TOP BAR -->
+    <div class="mobile-admin-bar">
+      <a class="admin-brand" href="{{ url_for('dashboard.dashboard') }}">
+        <span class="brand-name">Portfolio</span>
+      </a>
+      <button type="button" class="mobile-drawer-btn" id="mobileDrawerBtn" aria-label="Buka menu admin">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
-    <nav class="top-actions">
-      <a href="{{ url_for('utama.utama') }}" target="_blank">Lihat Website</a>
-      <a href="{{ url_for('utama.api_portfolio') }}" target="_blank">API Data</a>
-      <a href="{{ url_for('login.logout') }}">Logout</a>
-    </nav>
-  </header>
-  <div class="layout">
-    <aside class="sidebar">
-      <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
-      <a href="{{ url_for('profiles.profiles_page') }}">Profile</a>
-      <a href="{{ url_for('skills.skills_page') }}">Skills</a>
-      <a href="{{ url_for('experience.experience_page') }}">Experience</a>
-      <a href="{{ url_for('projects.projects_page') }}">Projects</a>
-      <a href="{{ url_for('dashboard.kontak') }}">Kontak</a>
-      <a href="{{ url_for('upload.upload_log') }}">Cloudinary</a>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- FLOATING ROUNDED SIDEBAR (EXPANDED + COLLAPSED MINI-RAIL) -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi Admin">
+      <div class="sidebar-top">
+        <div class="sidebar-head">
+          <a class="admin-brand" href="{{ url_for('dashboard.dashboard') }}">
+            <span class="brand-name sidebar-label">Portfolio</span>
+          </a>
+
+          <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Tutup atau buka sidebar" title="Toggle Sidebar">
+            <svg class="ico-collapse" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16M15 10l-2 2 2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="ico-expand" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 4v16M13 10l2 2-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-title sidebar-label">WORKSPACE</p>
+          <a href="{{ url_for('dashboard.dashboard') }}" class="nav-item {% if ep == 'dashboard.dashboard' %}is-active{% endif %}" data-tooltip="Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span class="sidebar-label">Dashboard</span>
+          </a>
+          <a href="{{ url_for('profiles.profiles_page') }}" class="nav-item {% if 'profiles' in ep %}is-active{% endif %}" data-tooltip="Profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="sidebar-label">Profile</span>
+          </a>
+          <a href="{{ url_for('experience.experience_page') }}" class="nav-item {% if 'experience' in ep %}is-active{% endif %}" data-tooltip="Experience">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span class="sidebar-label">Experience</span>
+          </a>
+          <a href="{{ url_for('projects.projects_page') }}" class="nav-item {% if 'projects' in ep %}is-active{% endif %}" data-tooltip="Projects">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span class="sidebar-label">Projects</span>
+          </a>
+          <a href="{{ url_for('skills.skills_page') }}" class="nav-item {% if 'skills' in ep %}is-active{% endif %}" data-tooltip="Skills">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 15l.8 2 2 .6-2 .6-.8 2-.8-2-2-.6 2-.6.8-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span class="sidebar-label">Skills</span>
+          </a>
+        </div>
+
+        <div class="sidebar-group">
+          <p class="sidebar-group-title sidebar-label">SYSTEM</p>
+          <a href="{{ url_for('dashboard.kontak') }}" class="nav-item {% if ep == 'dashboard.kontak' %}is-active{% endif %}" data-tooltip="Kontak">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 8l9 5.5L21 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="sidebar-label">Kontak</span>
+          </a>
+          <a href="{{ url_for('upload.upload_log') }}" class="nav-item {% if 'upload' in ep %}is-active{% endif %}" data-tooltip="Cloudinary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 18h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 8.5 3.8 3.8 0 0 0 7 18Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v-5m0 0-2 2m2-2 2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="sidebar-label">Cloudinary</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-divider"></div>
+        <a href="{{ url_for('utama.utama') }}" target="_blank" class="util-item" data-tooltip="Lihat Website">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sidebar-label">Lihat Website</span>
+        </a>
+        <a href="{{ url_for('utama.api_portfolio') }}" target="_blank" class="util-item" data-tooltip="API Data">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sidebar-label">API /api/portfolio</span>
+        </a>
+        <a href="{{ url_for('login.logout') }}" class="util-item util-item--danger" data-tooltip="Logout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sidebar-label">Logout</span>
+        </a>
+      </div>
     </aside>
-    <main class="content">
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div>
+          <p class="admin-eyebrow">CONTROLLER &bull; PORTFOLIO CMS</p>
+          <h1 class="admin-title">{% block page_title %}Dashboard Portfolio{% endblock %}</h1>
+          <p class="admin-subtitle">{% block page_subtitle %}Kelola data portofolio, pengalaman, project, dan aset Cloudinary.{% endblock %}</p>
+        </div>
+        <div class="header-actions">
+          <a href="{{ url_for('utama.utama') }}" target="_blank" class="btn-ghost">Lihat Website &#8599;</a>
+          <a href="{{ url_for('utama.api_portfolio') }}" target="_blank" class="btn-pill-primary">
+            <span>API Data</span>
+            <span class="btn-pill-circle" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </div>
+      </header>
   {% endif %}
+
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
           <div class="flash-wrap">
           {% for category, message in messages %}
-            <div class="flash {{ category }}">{{ message }}</div>
+            <div class="flash flash--{{ category }}">{{ message }}</div>
           {% endfor %}
           </div>
         {% endif %}
       {% endwith %}
+
       {% block content %}{% endblock %}
+
   {% if session.get('admin_logged_in') %}
     </main>
   </div>

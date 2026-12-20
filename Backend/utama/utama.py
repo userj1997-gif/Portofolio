@@ -28,7 +28,7 @@ def api_portfolio():
             "image_url": profile.image_url if profile else "",
         },
         "skills": [{"id": s.id, "title": s.title, "description": s.description, "icon": s.icon, "sort_order": s.sort_order} for s in Skill.query.order_by(Skill.sort_order.asc()).all()],
-        "experiences": [{"id": e.id, "title": e.title, "place": e.place, "period": e.period, "description": e.description, "sort_order": e.sort_order} for e in Experience.query.order_by(Experience.sort_order.asc()).all()],
+        "experiences": [{"id": e.id, "title": e.title, "place": e.place, "period": e.period, "description": e.description, "photos": e.photo_list, "is_active": bool(e.is_active), "sort_order": e.sort_order} for e in Experience.query.order_by(Experience.sort_order.asc()).all()],
         "projects": [{"id": p.id, "title": p.title, "description": p.description, "image_url": p.image_url, "project_url": p.project_url, "sort_order": p.sort_order} for p in Project.query.order_by(Project.sort_order.asc()).all()],
     })
 

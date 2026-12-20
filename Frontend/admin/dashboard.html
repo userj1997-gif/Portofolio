@@ -1,18 +1,18 @@
 {% extends 'admin/base.html' %}
 {% block title %}Dashboard Admin{% endblock %}
-{% block page_title %}Dashboard Portfolio{% endblock %}
-{% block css %}<link rel="stylesheet" href="{{ url_for('admin_static', filename='css/dashboard.css') }}">{% endblock %}
+{% block page_title %}{% if show_contacts %}Pesan Kontak{% elif show_uploads %}Log Upload Cloudinary{% else %}Dashboard Portfolio{% endif %}{% endblock %}
+{% block page_subtitle %}{% if show_contacts %}Daftar pesan yang masuk dari form kontak website.{% elif show_uploads %}Riwayat file gambar yang berhasil diunggah ke Cloudinary.{% else %}Ringkasan data portofolio, pengalaman, project, dan integrasi aktif.{% endif %}{% endblock %}
 {% block content %}
 {% if show_contacts %}
 <section class="panel">
-  <h2>Pesan Kontak</h2>
+  <h2>Pesan Kontak Masuk</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Nama</th><th>Email</th><th>Subjek</th><th>Pesan</th><th>Tanggal</th></tr></thead>
       <tbody>
         {% for c in contacts %}
         <tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.subject }}</td><td>{{ c.message }}</td><td>{{ c.created_at }}</td></tr>
-        {% else %}<tr><td colspan="5">Belum ada pesan.</td></tr>{% endfor %}
+        {% else %}<tr><td colspan="5">Belum ada pesan masuk.</td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
@@ -25,20 +25,31 @@
       <thead><tr><th>File</th><th>Public ID</th><th>URL</th><th>Tanggal</th></tr></thead>
       <tbody>
         {% for u in upload_logs %}
-        <tr><td>{{ u.file_name }}</td><td>{{ u.public_id }}</td><td><a href="{{ u.secure_url }}" target="_blank">Lihat gambar</a></td><td>{{ u.created_at }}</td></tr>
-        {% else %}<tr><td colspan="4">Belum ada upload.</td></tr>{% endfor %}
+        <tr><td>{{ u.file_name }}</td><td>{{ u.public_id }}</td><td><a href="{{ u.secure_url }}" target="_blank">Lihat gambar &#8599;</a></td><td>{{ u.created_at }}</td></tr>
+        {% else %}<tr><td colspan="4">Belum ada upload Cloudinary.</td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
 </section>
 {% else %}
-<section class="cards">
-  <article><h3>Profile</h3><p>{{ profile.name if profile else '-' }}</p></article>
-  <article><h3>Skills</h3><p>{{ skills_count }}</p></article>
-  <article><h3>Experience</h3><p>{{ experiences_count }}</p></article>
-  <article><h3>Projects</h3><p>{{ projects_count }}</p></article>
-  <article><h3>Kontak</h3><p>{{ contacts_count }}</p></article>
-  <article><h3>Cloudinary</h3><p>{{ uploads_count }} upload</p></article>
+<section class="kpi-grid">
+  <article class="kpi-card"><h3>Profile</h3><p>{{ profile.name.split()[0] if profile and profile.name else '-' }}</p></article>
+  <article class="kpi-card"><h3>Skills</h3><p>{{ skills_count }}</p></article>
+  <article class="kpi-card"><h3>Experience</h3><p>{{ experiences_count }}</p></article>
+  <article class="kpi-card"><h3>Projects</h3><p>{{ projects_count }}</p></article>
+  <article class="kpi-card"><h3>Kontak</h3><p>{{ contacts_count }}</p></article>
+  <article class="kpi-card"><h3>Cloudinary</h3><p>{{ uploads_count }} file</p></article>
+</section>
+<section class="panel">
+  <h2>Status Sistem &amp; Integrasi</h2>
+  <ul class="checklist">
+    <li>Admin login: <b>Aktif</b></li>
+    <li>CRUD Profile, Skill, Experience, Project: <b>Aktif</b></li>
+    <li>API Portfolio: <b>/api/portfolio</b></li>
+    <li>Contact + Resend Email: <b>/api/contact</b></li>
+    <li>Cloudinary Upload: <b>Siap digunakan (.env)</b></li>
+    <li>Responsive Dark Editorial UI: <b>Desktop &amp; Mobile</b></li>
+  </ul>
 </section>
 {% endif %}
 {% endblock %}
