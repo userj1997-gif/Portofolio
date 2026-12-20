@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg-canvas: #050507;
   --bg-surface: #0d0f14;
   --bg-elevated: #151821;
@@ -1762,6 +1763,16 @@ button {
 
   .wordmark-text {
     font-size: clamp(44px, 13.5vw, 68px);
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #f8fafc;
+    text-shadow: 0 0 32px rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-sticky {
+    padding: 96px 0 36px;
+    background: radial-gradient(ellipse 130% 55% at 50% 0%, rgba(228, 228, 231, 0.34) 0%, rgba(113, 113, 122, 0.16) 42%, #050507 82%);
   }
 
   .wordmark-pill {
