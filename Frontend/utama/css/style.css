@@ -604,27 +604,27 @@ button {
 }
 
 .staggered-works-grid {
-  max-width: 920px;
+  max-width: 780px;
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 44px 56px;
+  gap: 34px 44px;
   align-items: start;
 }
 
 .work-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .work-card--offset {
-  margin-top: 64px;
+  margin-top: 48px;
 }
 
 .work-card--wide {
   grid-column: 1 / -1;
-  width: min(460px, 100%);
+  width: min(390px, 100%);
   margin-inline: auto;
 }
 
@@ -632,10 +632,10 @@ button {
 .work-card__showcase {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 22px;
+  aspect-ratio: 16 / 9.5;
+  border-radius: 20px;
   overflow: hidden;
-  padding: 18px 20px 0;
+  padding: 14px 16px 0;
   background: linear-gradient(155deg, #1b1e28 0%, #0d0f15 58%, #07080b 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
