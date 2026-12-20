@@ -153,7 +153,7 @@
         {% for project in projects %}
         {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
         {% set has_link = project.project_url and project.project_url != '#' %}
-        <article class="work-card {% if loop.index0 == 1 %}work-card--offset{% elif loop.index0 == 2 %}work-card--wide{% endif %}">
+        <article class="work-card {% if loop.index0 % 2 == 1 %}work-card--offset{% elif projects|length == 3 and loop.index0 == 2 %}work-card--wide{% endif %}">
           {% if has_link %}
           <a
             href="{{ project.project_url }}"
