@@ -402,9 +402,10 @@
               Interested in collaborating on a UI/UX, Data Science, or Oracle Database project, or just want to chat
               about digital products? Send a message directly or reach out via email.
             </p>
-            <a href="mailto:{{ profile.email if profile and profile.email else 'fedorawidyadhari@gmail.com' }}"
-              class="email-pill">
-              <span>{{ profile.email if profile and profile.email else 'fedorawidyadhari@gmail.com' }}</span>
+            {% set contact_email = profile.email if profile and profile.email else 'userj1997@gmail.com' %}
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ contact_email }}"
+              target="_blank" rel="noopener noreferrer" class="email-pill">
+              <span>{{ contact_email }}</span>
               <span class="email-pill__circle" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -417,7 +418,8 @@
               <a href="#projects">Figma &#8599;</a>
               <a href="https://www.instagram.com/fedoraa__/" target="_blank" rel="noopener noreferrer">Instagram
                 &#8599;</a>
-              <a href="#contact">LinkedIn &#8599;</a>
+              <a href="https://www.linkedin.com/in/fedora-lucky-160869308/" target="_blank"
+                rel="noopener noreferrer">LinkedIn &#8599;</a>
             </div>
           </div>
 
