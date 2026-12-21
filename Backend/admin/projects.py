@@ -1,9 +1,59 @@
+import re
+from urllib.parse import urlparse
+
+import requests
 from flask import Blueprint, render_template, request, redirect, url_for, flash
+
 from model import db, Project
 from Backend.admin.dashboard import admin_required
 from Backend.admin.upload import upload_to_cloudinary
 
 projects_bp = Blueprint("projects", __name__)
+
+
+def resolve_thumbnail_from_link(project_url):
+    """Automatically resolve a preview thumbnail URL from a GitHub, Figma, or website link."""
+    url = (project_url or "").strip()
+    if not url or url == "#" or not url.startswith(("http://", "https://")):
+        return ""
+
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+
+    # 1. GitHub repository -> official GitHub OpenGraph preview card
+    if "github.com" in host:
+        parts = [p for p in parsed.path.strip("/").split("/") if p]
+        if len(parts) >= 2:
+            owner, repo = parts[0], parts[1]
+            return f"https://opengraph.githubassets.com/1/{owner}/{repo}"
+
+    # 2. Try fetching og:image / twitter:image meta tag (works great for public Figma & web links)
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; PortfolioBot/1.0)"},
+            timeout=6,
+            allow_redirects=True,
+        )
+        if resp.ok and resp.text:
+            html_head = resp.text[:40000]
+            patterns = [
+                r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+            ]
+            for pat in patterns:
+                match = re.search(pat, html_head, re.IGNORECASE)
+                if match:
+                    og_url = match.group(1).replace("&amp;", "&").strip()
+                    if og_url.startswith(("http://", "https://")):
+                        return og_url
+    except Exception:
+        pass
+
+    # 3. Fallback: live webpage screenshot thumbnail service
+    return f"https://image.thum.io/get/width/900/crop/600/{url}"
 
 
 @projects_bp.route("/admin/projects")
@@ -16,15 +66,23 @@ def projects_page():
 @projects_bp.route("/admin/projects/add", methods=["POST"])
 @admin_required
 def add_project():
-    image_url = request.form.get("image_url") or ""
+    project_url = (request.form.get("project_url") or "").strip()
+    image_url = (request.form.get("image_url") or "").strip()
+    auto_thumb = request.form.get("auto_thumbnail") == "1"
+
     uploaded_url = upload_to_cloudinary(request.files.get("image_file"))
     if uploaded_url:
         image_url = uploaded_url
+    elif (auto_thumb or not image_url) and project_url:
+        resolved = resolve_thumbnail_from_link(project_url)
+        if resolved:
+            image_url = resolved
+
     item = Project(
         title=request.form.get("title"),
         description=request.form.get("description"),
         image_url=image_url,
-        project_url=request.form.get("project_url"),
+        project_url=project_url,
         sort_order=int(request.form.get("sort_order") or 0),
     )
     db.session.add(item)
@@ -37,16 +95,31 @@ def add_project():
 @admin_required
 def update_project(item_id):
     item = Project.query.get_or_404(item_id)
+    old_url = (item.project_url or "").strip()
+    new_url = (request.form.get("project_url") or "").strip()
+    auto_thumb = request.form.get("auto_thumbnail") == "1"
+
     item.title = request.form.get("title")
     item.description = request.form.get("description")
-    item.project_url = request.form.get("project_url")
+    item.project_url = new_url
     item.sort_order = int(request.form.get("sort_order") or 0)
-    manual_url = request.form.get("image_url")
-    if manual_url:
-        item.image_url = manual_url
+
+    manual_url = (request.form.get("image_url") or "").strip()
     uploaded_url = upload_to_cloudinary(request.files.get("image_file"))
+
     if uploaded_url:
         item.image_url = uploaded_url
+    elif auto_thumb and new_url:
+        resolved = resolve_thumbnail_from_link(new_url)
+        if resolved:
+            item.image_url = resolved
+    elif new_url and new_url != old_url and new_url != "#" and not manual_url:
+        resolved = resolve_thumbnail_from_link(new_url)
+        if resolved:
+            item.image_url = resolved
+    elif manual_url:
+        item.image_url = manual_url
+
     db.session.commit()
     flash("Project berhasil diperbarui.", "success")
     return redirect(url_for("projects.projects_page"))

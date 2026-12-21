@@ -1,7 +1,7 @@
 {% extends 'admin/base.html' %}
 {% block title %}Projects Admin{% endblock %}
 {% block page_title %}Kelola Projects{% endblock %}
-{% block page_subtitle %}Upload karya UI/UX baru ke Cloudinary dan atur tautan Figma atau live preview.{% endblock %}
+{% block page_subtitle %}Masukkan link Figma / GitHub / Website agar thumbnail otomatis menyesuaikan link, atau upload manual ke Cloudinary.{% endblock %}
 {% block content %}
 <section class="panel">
   <h2>+ Tambah Project Baru</h2>
@@ -11,19 +11,23 @@
       <input type="text" name="title" placeholder="ex: Redesign Aplikasi Kampus" required>
     </label>
     <label class="field">
-      <span class="field-label">Link Project / Figma</span>
-      <input type="text" name="project_url" placeholder="https://figma.com/design/...">
-    </label>
-    <label class="field">
-      <span class="field-label">Image URL Manual</span>
-      <input type="text" name="image_url" placeholder="/static/assets/...">
+      <span class="field-label">Link Project (Figma / GitHub / Live URL)</span>
+      <input type="text" name="project_url" placeholder="https://www.figma.com/proto/... atau https://github.com/...">
     </label>
     <label class="field">
       <span class="field-label">Urutan</span>
       <input type="number" name="sort_order" placeholder="4">
     </label>
+    <label class="field">
+      <span class="field-label">Image URL Manual (Opsional)</span>
+      <input type="text" name="image_url" placeholder="Kosongkan agar otomatis dari Link Project">
+    </label>
+    <label class="field full" style="flex-direction:row; align-items:center; gap:10px; cursor:pointer;">
+      <input type="checkbox" name="auto_thumbnail" value="1" checked style="width:18px; height:18px; accent-color:#f4f4f5;">
+      <span class="field-label" style="color:#f8fafc;">Ambil thumbnail otomatis dari Link Project (Figma / GitHub / Website)</span>
+    </label>
     <div class="upload-dropzone full">
-      <span class="field-label">Upload Thumbnail ke Cloudinary</span>
+      <span class="field-label">Atau Upload Thumbnail Custom ke Cloudinary (Opsional)</span>
       <input type="file" name="image_file" accept="image/*">
     </div>
     <label class="field full">
@@ -53,8 +57,12 @@
           <input type="text" name="title" value="{{ p.title }}" required>
         </label>
         <label class="field full">
-          <span class="field-label">Link Project</span>
-          <input type="text" name="project_url" value="{{ p.project_url }}">
+          <span class="field-label">Link Project (Figma / GitHub / URL)</span>
+          <input type="text" name="project_url" value="{{ p.project_url }}" placeholder="https://www.figma.com/proto/...">
+        </label>
+        <label class="field full" style="flex-direction:row; align-items:center; gap:10px; cursor:pointer;">
+          <input type="checkbox" name="auto_thumbnail" value="1" style="width:16px; height:16px; accent-color:#f4f4f5;">
+          <span class="field-label" style="color:#e4e4e7;">Perbarui thumbnail otomatis dari Link Project</span>
         </label>
         <label class="field full">
           <span class="field-label">Image URL</span>
@@ -65,7 +73,7 @@
           <input type="number" name="sort_order" value="{{ p.sort_order }}">
         </label>
         <div class="upload-dropzone full">
-          <span class="field-label">Ganti Thumbnail (Cloudinary)</span>
+          <span class="field-label">Ganti Thumbnail Manual (Cloudinary)</span>
           <input type="file" name="image_file" accept="image/*">
         </div>
         <label class="field full">
