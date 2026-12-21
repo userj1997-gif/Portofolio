@@ -133,116 +133,91 @@
       </div>
     </section>
 
-    <!-- SELECTED WORKS (STAGGERED EDITORIAL GRID) -->
+    <!-- SELECTED WORKS (COMPACT SKILLDO-STYLE HORIZONTAL CARD STRIP) -->
     <section id="projects" class="works-section reveal">
       <div class="container">
-      <div class="section-header-row">
-        <div class="section-header-left">
-          <span class="eyebrow-pill">
-            <span class="eyebrow-dot"></span>
-            SELECTED WORKS
-          </span>
-          <h2 class="section-heading">Selected Works &amp; Explorations</h2>
+        <div class="section-header-row works-header-compact">
+          <div class="section-header-left">
+            <span class="eyebrow-pill">
+              <span class="eyebrow-dot"></span>
+              SELECTED WORKS
+            </span>
+            <h2 class="section-heading">Selected Works &amp; Explorations</h2>
+          </div>
+          <div class="strip-nav-controls" aria-label="Scroll projects">
+            <button type="button" class="strip-nav-btn" id="worksPrevBtn" aria-label="Scroll left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="strip-nav-btn" id="worksNextBtn" aria-label="Scroll right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
-        <a href="#contact" class="pill-cta">
-          <span>All Projects</span>
-          <span class="pill-cta__circle" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-      </div>
 
-      <div class="staggered-works-grid">
-        {% for project in projects %}
-        {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
-        {% set has_link = project.project_url and project.project_url != '#' %}
-        <article class="work-card {% if loop.index0 % 2 == 1 %}work-card--offset{% elif projects|length == 3 and loop.index0 == 2 %}work-card--wide{% endif %}">
-          {% if has_link %}
-          <a
-            href="{{ project.project_url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="work-card__showcase"
-            aria-label="Open {{ project.title }}"
-          >
-          {% else %}
-          <button
-            class="work-card__showcase project-open-btn"
-            type="button"
-            data-image="{{ project_image }}"
-            data-title="{{ project.title }}"
-            data-description="{{ project.description }}"
-            data-url="{{ project.project_url or '' }}"
-            aria-label="Preview {{ project.title }}"
-          >
-          {% endif %}
-            <span class="showcase-glow" aria-hidden="true"></span>
-            <span class="showcase-top">
-              <span class="showcase-index">0{{ loop.index }}</span>
-              <span class="showcase-tag">UI/UX DESIGN</span>
-            </span>
-            <span class="showcase-title-bg" aria-hidden="true">{{ project.title }}</span>
-            <span class="showcase-mockup">
-              <img src="{{ project_image }}" alt="{{ project.title }}" loading="lazy" />
-            </span>
-          {% if has_link %}
-          </a>
-          {% else %}
-          </button>
-          {% endif %}
-
-          <div class="work-card__meta">
-            <div>
-              <h3>{{ project.title }}</h3>
-              <p class="work-card__desc">{{ project.description }}</p>
-              <div class="work-card__links">
-                {% if has_link %}
-                <a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" class="work-link-pill">
-                  <span>Open Link</span>
-                  <span aria-hidden="true">&#8599;</span>
-                </a>
-                {% else %}
-                <button
-                  type="button"
-                  class="work-link-pill project-open-btn"
-                  data-image="{{ project_image }}"
-                  data-title="{{ project.title }}"
-                  data-description="{{ project.description }}"
-                  data-url="{{ project.project_url or '' }}"
-                >
-                  <span>Open Link</span>
-                  <span aria-hidden="true">&#8599;</span>
-                </button>
-                {% endif %}
-              </div>
+        <div class="skilldo-strip" id="worksStrip">
+          <!-- CARD 0: ICONIC TYPOGRAPHIC INTRO CARD (SKILLDO STYLE) -->
+          <article class="skilldo-card skilldo-card--intro">
+            <div class="skilldo-intro-type" aria-hidden="true">
+              <span>pro</span>
+              <span>jec</span>
+              <span>ts.</span>
             </div>
+            <div class="skilldo-intro-footer">
+              <a href="#contact" class="skilldo-see-all">SEE ALL</a>
+              <span class="skilldo-intro-icons">
+                <a href="#contact" class="skilldo-mini-circle" aria-label="Discuss a project">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </span>
+            </div>
+          </article>
+
+          <!-- PROJECT PORTRAIT CARDS -->
+          {% for project in projects %}
+          {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
+          {% set has_link = project.project_url and project.project_url != '#' %}
+          <article class="skilldo-card skilldo-card--project">
             {% if has_link %}
             <a
-              class="work-card__arrow"
               href="{{ project.project_url }}"
               target="_blank"
               rel="noopener noreferrer"
+              class="skilldo-card__link"
               aria-label="Open {{ project.title }}"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
             {% else %}
             <button
-              class="work-card__arrow project-open-btn"
               type="button"
+              class="skilldo-card__link project-open-btn"
               data-image="{{ project_image }}"
               data-title="{{ project.title }}"
               data-description="{{ project.description }}"
               data-url="{{ project.project_url or '' }}"
-              aria-label="Open {{ project.title }}"
+              aria-label="Preview {{ project.title }}"
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {% endif %}
+              <img src="{{ project_image }}" alt="{{ project.title }}" loading="lazy" class="skilldo-card__img" />
+              <span class="skilldo-card__scrim" aria-hidden="true"></span>
+
+              <span class="skilldo-card__top-icons" aria-hidden="true">
+                <span class="skilldo-glass-circle">0{{ loop.index }}</span>
+                <span class="skilldo-glass-circle">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+
+              <span class="skilldo-card__pills">
+                <span class="skilldo-pill skilldo-pill--title">{{ project.title }}</span>
+                <span class="skilldo-pill">{{ 'OPEN LINK ↗' if has_link else 'UI/UX DESIGN' }}</span>
+              </span>
+            {% if has_link %}
+            </a>
+            {% else %}
             </button>
             {% endif %}
-          </div>
-        </article>
-        {% endfor %}
-      </div>
+          </article>
+          {% endfor %}
+        </div>
       </div>
     </section>
 

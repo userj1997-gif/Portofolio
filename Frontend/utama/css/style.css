@@ -617,13 +617,232 @@ button {
   z-index: 1;
 }
 
-.staggered-works-grid {
-  max-width: 780px;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 34px 44px;
-  align-items: start;
+.works-header-compact {
+  margin-bottom: 36px;
+}
+
+.strip-nav-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.strip-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.strip-nav-btn:hover {
+  background: var(--accent-white);
+  border-color: var(--accent-white);
+  color: var(--accent-black);
+}
+
+/* Compact Horizontal Portrait Strip (Skilldo Style) */
+.skilldo-strip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.skilldo-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.skilldo-card {
+  flex: 0 0 220px;
+  height: 285px;
+  border-radius: 18px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skilldo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Card 0: Bold Typographic Monochrome Intro Card */
+.skilldo-card--intro {
+  background: linear-gradient(160deg, #f4f4f5 0%, #d4d4d8 100%);
+  color: #09090b;
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.skilldo-intro-type {
+  display: flex;
+  flex-direction: column;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: #09090b;
+  user-select: none;
+}
+
+.skilldo-intro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skilldo-see-all {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #09090b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: opacity 0.2s ease;
+}
+
+.skilldo-see-all:hover {
+  opacity: 0.85;
+}
+
+.skilldo-mini-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.1);
+  color: #09090b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skilldo-mini-circle:hover {
+  background: #09090b;
+  color: #ffffff;
+}
+
+/* Project Portrait Cards */
+.skilldo-card--project {
+  background: #12141c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.skilldo-card__link {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  color: inherit;
+}
+
+.skilldo-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.06);
+  transition: transform 0.45s ease, filter 0.35s ease;
+}
+
+.skilldo-card--project:hover .skilldo-card__img {
+  transform: scale(1.06);
+  filter: brightness(0.95);
+}
+
+.skilldo-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0.22) 0%, rgba(5, 5, 7, 0.08) 45%, rgba(5, 5, 7, 0.82) 100%);
+  pointer-events: none;
+}
+
+.skilldo-card__top-icons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.skilldo-glass-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(15, 17, 23, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.skilldo-card--project:hover .skilldo-glass-circle:last-child {
+  background: #ffffff;
+  color: #09090b;
+}
+
+.skilldo-card__pills {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.skilldo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 17, 23, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e4e4e7;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skilldo-pill--title {
+  background: rgba(244, 244, 245, 0.92);
+  border-color: transparent;
+  color: #09090b;
+  font-size: 10.5px;
 }
 
 .work-card {
@@ -1858,21 +2077,18 @@ button {
     padding: 52px 0;
   }
 
-  .staggered-works-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .skilldo-card {
+    flex: 0 0 185px;
+    height: 245px;
+    border-radius: 16px;
   }
 
-  .work-card--offset {
-    margin-top: 0;
+  .skilldo-intro-type {
+    font-size: 42px;
   }
 
-  .work-card--wide {
-    width: 100%;
-  }
-
-  .work-card__meta h3 {
-    font-size: 19px;
+  .strip-nav-controls {
+    display: none;
   }
 
   .editorial-quote {

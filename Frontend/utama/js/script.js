@@ -202,6 +202,26 @@ document.addEventListener('keydown', (event) => {
 });
 
 // ==========================================================================
+// COMPACT SKILLDO WORKS STRIP SCROLL CONTROLS
+// ==========================================================================
+const worksStrip = document.getElementById('worksStrip');
+const worksPrevBtn = document.getElementById('worksPrevBtn');
+const worksNextBtn = document.getElementById('worksNextBtn');
+
+if (worksStrip) {
+  if (worksPrevBtn) {
+    worksPrevBtn.addEventListener('click', () => {
+      worksStrip.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+  }
+  if (worksNextBtn) {
+    worksNextBtn.addEventListener('click', () => {
+      worksStrip.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
+}
+
+// ==========================================================================
 // EXPERIENCE STATUS FILTER (ALL / ACTIVE / PAST)
 // ==========================================================================
 const expFilterButtons = document.querySelectorAll('[data-exp-filter]');
