@@ -6,13 +6,13 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash
 
 from model import db, Project
 from Backend.admin.dashboard import admin_required
-from Backend.admin.upload import upload_to_cloudinary
+from Backend.admin.upload import upload_to_cloudinary, upload_url_to_cloudinary
 
 projects_bp = Blueprint("projects", __name__)
 
 
 def resolve_thumbnail_from_link(project_url):
-    """Automatically resolve a preview thumbnail URL from a GitHub, Figma, or website link."""
+    """Automatically resolve a preview thumbnail URL from a Figma, GitHub, or website link."""
     url = (project_url or "").strip()
     if not url or url == "#" or not url.startswith(("http://", "https://")):
         return ""
@@ -20,18 +20,36 @@ def resolve_thumbnail_from_link(project_url):
     parsed = urlparse(url)
     host = parsed.netloc.lower()
 
-    # 1. GitHub repository -> official GitHub OpenGraph preview card
+    # 1. Figma link -> official Figma oEmbed API (returns real design thumbnail, never blocked by Unsupported Browser!)
+    if "figma.com" in host:
+        try:
+            oembed = requests.get(
+                "https://www.figma.com/api/oembed",
+                params={"url": url},
+                timeout=8,
+            )
+            if oembed.ok:
+                data = oembed.json()
+                thumb_url = (data.get("thumbnail_url") or "").strip()
+                if thumb_url.startswith(("http://", "https://")):
+                    # Mirror to Cloudinary so the signed Figma CDN URL never expires
+                    mirrored = upload_url_to_cloudinary(thumb_url, label="figma-oembed-thumb.png")
+                    return mirrored or thumb_url
+        except Exception:
+            pass
+
+    # 2. GitHub repository -> official GitHub OpenGraph preview card
     if "github.com" in host:
         parts = [p for p in parsed.path.strip("/").split("/") if p]
         if len(parts) >= 2:
             owner, repo = parts[0], parts[1]
             return f"https://opengraph.githubassets.com/1/{owner}/{repo}"
 
-    # 2. Try fetching og:image / twitter:image meta tag (works great for public Figma & web links)
+    # 3. Try fetching og:image / twitter:image meta tag
     try:
         resp = requests.get(
             url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; PortfolioBot/1.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"},
             timeout=6,
             allow_redirects=True,
         )
@@ -52,7 +70,7 @@ def resolve_thumbnail_from_link(project_url):
     except Exception:
         pass
 
-    # 3. Fallback: live webpage screenshot thumbnail service
+    # 4. Fallback: live webpage screenshot thumbnail service
     return f"https://image.thum.io/get/width/900/crop/600/{url}"
 
 
