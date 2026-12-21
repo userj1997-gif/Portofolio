@@ -109,11 +109,15 @@ def toggle_experience_active(item_id):
     return redirect(url_for("experience.experience_page"))
 
 
-@experience_bp.route("/admin/experience/<int:item_id>/delete", methods=["POST"])
+@experience_bp.route("/admin/experience/<int:item_id>/delete", methods=["POST", "GET"])
 @admin_required
 def delete_experience(item_id):
-    item = Experience.query.get_or_404(item_id)
-    db.session.delete(item)
-    db.session.commit()
-    flash("Experience berhasil dihapus.", "success")
+    if request.method == "POST":
+        item = db.session.get(Experience, item_id)
+        if item:
+            db.session.delete(item)
+            db.session.commit()
+            flash("Experience berhasil dihapus.", "success")
+        else:
+            flash("Experience sudah dihapus sebelumnya.", "info")
     return redirect(url_for("experience.experience_page"))

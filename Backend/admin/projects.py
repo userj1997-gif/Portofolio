@@ -125,11 +125,15 @@ def update_project(item_id):
     return redirect(url_for("projects.projects_page"))
 
 
-@projects_bp.route("/admin/projects/<int:item_id>/delete", methods=["POST"])
+@projects_bp.route("/admin/projects/<int:item_id>/delete", methods=["POST", "GET"])
 @admin_required
 def delete_project(item_id):
-    item = Project.query.get_or_404(item_id)
-    db.session.delete(item)
-    db.session.commit()
-    flash("Project berhasil dihapus.", "success")
+    if request.method == "POST":
+        item = db.session.get(Project, item_id)
+        if item:
+            db.session.delete(item)
+            db.session.commit()
+            flash("Project berhasil dihapus.", "success")
+        else:
+            flash("Project sudah dihapus sebelumnya.", "info")
     return redirect(url_for("projects.projects_page"))
