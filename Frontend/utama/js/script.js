@@ -202,6 +202,50 @@ document.addEventListener('keydown', (event) => {
 });
 
 // ==========================================================================
+// ALL PROJECTS GALLERY MODAL
+// ==========================================================================
+const allProjectsModal = document.getElementById('allProjectsModal');
+const allProjectsClose = document.getElementById('allProjectsClose');
+const openAllProjectsTriggers = document.querySelectorAll('[data-open-all-projects]');
+
+function openAllProjectsGallery() {
+  if (!allProjectsModal) return;
+  allProjectsModal.classList.add('show');
+  allProjectsModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAllProjectsGallery() {
+  if (!allProjectsModal) return;
+  allProjectsModal.classList.remove('show');
+  allProjectsModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+openAllProjectsTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', openAllProjectsGallery);
+  trigger.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openAllProjectsGallery();
+    }
+  });
+});
+
+if (allProjectsClose) allProjectsClose.addEventListener('click', closeAllProjectsGallery);
+if (allProjectsModal) {
+  allProjectsModal.addEventListener('click', (event) => {
+    if (event.target === allProjectsModal) closeAllProjectsGallery();
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && allProjectsModal && allProjectsModal.classList.contains('show')) {
+    closeAllProjectsGallery();
+  }
+});
+
+// ==========================================================================
 // COMPACT SKILLDO WORKS STRIP SCROLL CONTROLS
 // ==========================================================================
 const worksStrip = document.getElementById('worksStrip');

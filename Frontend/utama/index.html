@@ -155,25 +155,25 @@
         </div>
 
         <div class="skilldo-strip" id="worksStrip">
-          <!-- CARD 0: ICONIC TYPOGRAPHIC INTRO CARD (SKILLDO STYLE) -->
-          <article class="skilldo-card skilldo-card--intro">
+          <!-- CARD 0: ALL PROJECTS GALLERY TRIGGER CARD -->
+          <article class="skilldo-card skilldo-card--intro" role="button" tabindex="0" data-open-all-projects aria-label="Open All Projects Gallery">
             <div class="skilldo-intro-type" aria-hidden="true">
+              <span>all</span>
               <span>pro</span>
-              <span>jec</span>
-              <span>ts.</span>
+              <span>jects.</span>
             </div>
             <div class="skilldo-intro-footer">
-              <a href="#contact" class="skilldo-see-all">SEE ALL</a>
+              <span class="skilldo-see-all">SEE ALL ({{ projects|length }})</span>
               <span class="skilldo-intro-icons">
-                <a href="#contact" class="skilldo-mini-circle" aria-label="Discuss a project">
+                <span class="skilldo-mini-circle" aria-hidden="true">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
+                </span>
               </span>
             </div>
           </article>
 
-          <!-- PROJECT PORTRAIT CARDS -->
-          {% for project in projects %}
+          <!-- FIRST 3 FEATURED PROJECT CARDS -->
+          {% for project in projects[:3] %}
           {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
           {% set has_link = project.project_url and project.project_url != '#' %}
           <article class="skilldo-card skilldo-card--project">
@@ -418,6 +418,59 @@
       </div>
     </section>
   </main>
+
+  <!-- ALL PROJECTS GALLERY MODAL -->
+  <div class="gallery-modal" id="allProjectsModal" aria-hidden="true">
+    <div class="gallery-modal__dialog" role="dialog" aria-modal="true" aria-label="All Projects Gallery">
+      <div class="gallery-modal__header">
+        <div>
+          <span class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            PROJECTS GALLERY &bull; {{ projects|length }} WORKS
+          </span>
+          <h3>All Projects</h3>
+        </div>
+        <button class="exp-modal__close gallery-modal__close" type="button" id="allProjectsClose" aria-label="Close gallery">&times;</button>
+      </div>
+
+      <div class="gallery-grid">
+        {% for project in projects %}
+        {% set project_image = project.image_url if project.image_url else url_for('static', filename='assets/PROFILE.png') %}
+        {% set has_link = project.project_url and project.project_url != '#' %}
+        <article class="gallery-item">
+          <div class="gallery-item__media">
+            <img src="{{ project_image }}" alt="{{ project.title }}" loading="lazy" />
+            <span class="gallery-item__num">0{{ loop.index }}</span>
+          </div>
+          <div class="gallery-item__body">
+            <h4>{{ project.title }}</h4>
+            <p>{{ project.description }}</p>
+            <div class="gallery-item__actions">
+              {% if has_link %}
+              <a href="{{ project.project_url }}" target="_blank" rel="noopener noreferrer" class="work-link-pill">
+                <span>Open Link</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              {% else %}
+              <button
+                type="button"
+                class="work-link-pill project-open-btn"
+                data-image="{{ project_image }}"
+                data-title="{{ project.title }}"
+                data-description="{{ project.description }}"
+                data-url="{{ project.project_url or '' }}"
+              >
+                <span>Preview</span>
+                <span aria-hidden="true">&#8599;</span>
+              </button>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
 
   <!-- 3D CURVED EXPERIENCE PHOTO CAROUSEL MODAL -->
   <div class="exp-modal" id="expGalleryModal" aria-hidden="true">
