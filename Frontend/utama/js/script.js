@@ -513,10 +513,6 @@ if (contactForm && formNote) {
 
     try {
       const formData = new FormData(contactForm);
-      const rawSubject = (formData.get('subject') || '').toString().trim();
-      if (selectedTopic && rawSubject && !rawSubject.startsWith('[')) {
-        formData.set('subject', `[${selectedTopic}] ${rawSubject}`);
-      }
 
       const response = await fetch(contactForm.action || '/contact', {
         method: contactForm.method || 'POST',
